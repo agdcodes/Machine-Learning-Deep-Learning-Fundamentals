@@ -2,7 +2,7 @@
 
 ## Overview
 
-In this lab, we will create a neural network to implement backpropagation for a XOR problem.
+This Implementation investigates the backpropagation algorithm by building a neural network to learn the XOR gate.
 
 ## Concept
 
@@ -25,6 +25,56 @@ The neural network works in 5 stages:
 
 ## Implementation
 
-I have understood the algorithm and just I need to workout the math... mainly the matrix multiplication. 
+Step 1: We define the inputs (X) and outputs (d)
+Step 2: We initialize the network with random weights and biases
+
+
+
 
 ## Execution
+
+## observation
+
+Understanding how the weights are repersented in matrix format:
+
+```
+w1 = np.random.rand(hidden_size, input_size) * 2 - 1
+```
+
+this line creates a 2x2 matrix, were each row contains the weights associated with a neuron in the first hidden layer.
+
+1st row --> 1st neuron
+2nd row --> 2nd neuron
+
+2. Adding matrices of different order
+
+when we compute the weighted sum for the neurons belogning to the first hidden layer, we come accros the following equation
+
+```
+z1 = np.matmul(w1, X) + b1
+```
+
+As per the rules of linear algebra, we can only add matrices of same order.
+Now, since we are multiplying w1 (2, 2) and X (2, 4) the resultant matrix (lets call it C) would have the order (2, 4).
+
+after computing this, we add b1 (2, 1) to the above result. This clearly violates the rules of matrix addition as O(C) != O(b1). We think we will encounter an error, but nothing happens!
+
+This is because, Numpy uses **broadcasting** to make this operation possible.
+Conceptually it broadcasts b1 across all four columns
+b1 = [[s1               [[s1  s1  s1  s1
+       s2]]      -->      s2  s2  s2  s2]]
+
+Therefore the addition C + b1 now becomes possible as O(C) == O(b1)
+
+
+
+
+
+
+
+## Implementation Changes
+Note: we are switching from using np.dot() to np.matmul() for performing matrix multiplication.
+
+
+## Other things to include:
+A diagram of the network clearly showing the weights and biases and then writting it in matrix format (a map from diagram to matrix representation for easy visualization)
